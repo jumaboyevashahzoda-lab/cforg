@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Camelot of Freelancers</title>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ffd166;--muted:#9aa4b2;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef6;background:linear-gradient(180deg,#051025 0%, #071428 100%);-webkit-font-smoothing:antialiased;height:100%;padding-top:120px}
+    html{height:100%}
+    header{display:flex;align-items:center;gap:20px;padding:36px 6%;border-bottom:1px solid rgba(255,255,255,0.03);position:fixed;top:0;width:100%;background:linear-gradient(135deg,rgba(7,20,40,0.95) 0%, rgba(15,23,36,0.95) 50%, rgba(11,18,32,0.95) 100%);backdrop-filter:blur(15px);z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+    .logo{display:flex;align-items:center;gap:14px}
+    .logo-icon{width:64px;height:64px;background:var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;color:#071428}
+    .top-logo{text-align:center;padding:40px 0 20px;background:linear-gradient(180deg,#051025 0%, #071428 100%)}
+    .top-logo img{max-width:200px;height:auto;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+    .brand{font-size:20px;letter-spacing:2px;font-weight:700}
+    .tag{color:var(--muted);font-size:13px}
+    .container{max-width:1100px;margin:40px auto;padding:0 20px}
+    
+    /* Center content on 16:9 displays */
+    @media (min-width: 1400px) {
+      .container{max-width:1300px;margin:40px auto}
+      body{min-height:100vh}
+      main{width:100%;max-width:1400px;margin:0 auto}
+      .hero{max-width:1200px;margin:0 auto}
+    }
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    .hero-card{background:var(--card);padding:28px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    h1{margin:0 0 12px;font-size:34px}
+    p.lead{margin:0;color:var(--muted);line-height:1.6}
+
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{background:var(--accent);color:#071428;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;transition:all 0.3s ease}
+    .btn:hover{background:#ffcc4d;transform:translateY(-2px)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .btn.ghost:hover{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.12)}
+
+    .overview{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .stat{background:var(--glass);padding:16px;border-radius:12px;text-align:center;transition:transform 0.3s ease}
+    .stat:hover{transform:translateY(-4px)}
+    .stat h3{margin:0;font-size:18px;color:var(--accent)}
+    .stat p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    section{margin-top:34px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:12px;transition:background 0.3s ease}
+    .card:hover{background:rgba(255,255,255,0.06)}
+    h2{margin:0 0 12px;font-size:20px}
+    ul{margin:0;padding-left:18px;color:var(--muted)}
+    li{margin-bottom:8px}
+
+    .about-section{background:var(--card);padding:32px;border-radius:14px;margin-top:40px}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:24px;justify-items:center}
+    .features-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;justify-items:center}
+    .features-5{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;justify-items:center}
+    .features-5 .feature:nth-child(4), .features-5 .feature:nth-child(5){grid-column:span 1;margin:0 auto}
+    .features-5-row{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px;justify-content:center}
+    .features-5-row .feature{flex:0 0 calc(33.333% - 14px);max-width:300px}
+    .features-5-row .feature:nth-child(4), .features-5-row .feature:nth-child(5){flex:0 0 calc(50% - 10px);margin-top:20px}
+    .feature{background:rgba(255,255,255,0.03);padding:24px;border-radius:12px;text-align:center}
+    .feature-icon{width:60px;height:60px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px}
+    .feature h3{margin:0 0 12px;font-size:18px}
+    .feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+
+    .contact-section{background:linear-gradient(135deg,var(--card) 0%, rgba(255,209,102,0.1) 100%);padding:32px;border-radius:14px;margin-top:40px;text-align:center}
+    .contact-form{max-width:500px;margin:24px auto 0}
+    .form-group{margin-bottom:20px;text-align:left}
+    .form-group label{display:block;margin-bottom:8px;color:var(--muted);font-size:14px}
+    .form-group input, .form-group textarea{width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#e6eef6;font-family:inherit}
+    .form-group input:focus, .form-group textarea:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,0.08)}
+    .form-group textarea{resize:vertical;min-height:100px}
+
+    footer{margin:60px 0 40px;color:var(--muted);text-align:center}
+
+    .nav-btn{background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted);padding:8px 16px;border-radius:8px;font-size:14px;cursor:pointer;transition:all 0.3s ease}
+    .nav-btn:hover{background:rgba(255,255,255,0.05);border-color:var(--accent);color:var(--accent)}
+
+    .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:1000;align-items:center;justify-content:center}
+    .modal.active{display:flex}
+    .modal-content{background:var(--card);padding:32px;border-radius:16px;max-width:800px;max-height:80%;overflow-y:auto;margin:20px;position:relative}
+    .modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;padding:8px}
+    .modal-close:hover{color:var(--accent)}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .overview{grid-template-columns:repeat(2,1fr)}
+      .grid-2{grid-template-columns:1fr}
+      .logo-icon{width:54px;height:54px;font-size:24px}
+      .features{grid-template-columns:1fr}
+      .features-5-row{flex-direction:column}
+      .features-5-row .feature{flex:1;margin-top:0}
+      header nav{flex-wrap:wrap;gap:8px}
+      .nav-btn{padding:6px 12px;font-size:12px}
+    }
+
+    @media (max-width:600px){
+      .overview{grid-template-columns:1fr}
+      .cta{flex-direction:column}
+      .container{padding:0 16px}
+      header{padding:24px 4%;flex-direction:column;gap:16px}
+      header nav{justify-content:center;width:100%}
+      .features{grid-template-columns:1fr}
+      .nav-btn{padding:8px 12px;font-size:13px;min-width:80px;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="CF logo white.png" alt="Camelot Logo" style="width:90px;height:100px;border-radius:8px;">
+      <div class="top-logo">
+      </div>
+      <div>
+        <div class="brand">Camelot of Freelancers</div>
+        <div class="tag">A new era for digital knights</div>
+      </div>
+    </div>
+    <nav style="display:flex;gap:20px;margin-left:auto">
+      <button class="nav-btn" onclick="openModal('scope')">Loyiha hajmi</button>
+      <button class="nav-btn" onclick="openModal('wbs')">WBS</button>
+      <button class="nav-btn" onclick="openModal('stakeholders')">Manfaatdorlar</button>
+      <button class="nav-btn" onclick="openModal('timeline')">Reja</button>
+      <button class="nav-btn" onclick="openModal('budget')">Byudjet</button>
+      <button class="nav-btn" onclick="openModal('impact')">Ta'sir</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="hero-card">
+        <h1>Camelot of Freelancers</h1>
+        <p class="lead">Bizning maqsadimiz — yoshlar va boshlang'ich mutaxassislarni frilanserlik ko'nikmalariga o'rgatib, ularni Upwork, Fiverr va boshqa xalqaro platformalarda faoliyat yuritishga tayyorlash. Natijada mahalliy ish o'rinlari va IT xizmatlari eksportini oshiramiz.</p>
+        <div class="cta">
+          <a class="btn" href="#about">Batafsil</a>
+          <a class="btn ghost" href="#contact">Aloqa</a>
+        </div>
+
+        <div class="overview">
+          <div class="stat"><h3>1000+</h3><p>Yillik maqsad: o'qitilganlar</p></div>
+          <div class="stat"><h3>80%</h3><p>Frilanser sifatida ish boshlash (maqsad)</p></div>
+          <div class="stat"><h3>620M</h3><p>Taxminiy byudjet (so'm)</p></div>
+        </div>
+      </div>
+
+      <aside>
+        <div style="background:var(--card);padding:24px;border-radius:14px;text-align:center">
+          <div style="margin-bottom:20px">
+           
+              <!-- Background elements -->
+              <circle cx="350" cy="50" r="30" fill="rgba(255,255,255,0.1)"/>
+              <circle cx="50" cy="200" r="40" fill="rgba(255,255,255,0.05)"/>
+              
+              <!-- Main castle with IT elements -->
+            
+                
+              <img src="Raqamli ritsarlar davri.png" style="width:100% ;height:280;border-radius:12px;" /> 
+              
+          </div>
+          
+          <div style="background:rgba(255,209,102,0.1);padding:16px;border-radius:8px;margin-top:16px">
+            <h3 style="margin:0 0 8px;color:var(--accent);font-size:16px">🚀 Bizning missiyamiz</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.4">
+              O'zbekiston yoshlarini dunyoning eng yirik frilanserlik platformalarida 
+              muvaffaqiyatli faoliyat yuritishga tayyorlash
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="about-section" style="margin-top:20px">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Asosiy yo'nalishlar</h2>
+      <div class="features-5-row">
+        <div class="feature">
+          <div class="feature-icon" style="background:#2196f3">💻</div>
+          <h3>Web development</h3>
+          <p>Zamonaviy veb-saytlar va ilovalar yaratish bo'yicha to'liq bilim</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#e91e63">🎨</div>
+          <h3>Grafik dizayn</h3>
+          <p>Logo, banner, brending va boshqa vizual materiallar yaratish</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#4caf50">📊</div>
+          <h3>Data analitika</h3>
+          <p>Ma'lumotlarni tahlil qilish va biznes uchun foydali xulosalar chiqarish</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#ff9800">📱</div>
+          <h3>SMM va copywriting</h3>
+          <p>Ijtimoiy tarmoqlar va ta'sirchan matnlar orqali marketing</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#9c27b0">📁</div>
+          <h3>Portfolio yaratish</h3>
+          <p>Professional portfolio va frilanser profillarini tayyorlash</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">💰 Upwork - Dunyo bo'ylab frilanserlik platformasi</h2>
+      
+      <div class="grid-2" style="margin-bottom:32px">
+        <div class="card">
+          <h2>Upwork orqali daromad imkoniyatlari</h2>
+          <ul>
+            <li><strong>Web Developer:</strong> $15-80/soat</li>
+            <li><strong>Grafik Dizayner:</strong> $10-50/soat</li>
+            <li><strong>Data Analyst:</strong> $20-70/soat</li>
+            <li><strong>SMM Mutaxassis:</strong> $8-40/soat</li>
+            <li><strong>Copywriter:</strong> $12-60/soat</li>
+            <li><strong>O'rtacha oylik:</strong> $500-3000+</li>
+          </ul>
+          <p style="color:var(--accent);font-weight:600;margin-top:16px">
+            Top frilanserlar oyiga $5000+ ishlab topadilar!
+          </p>
+        </div>
+        <div class="card" style="text-align:center">
+          <h2>🌐 Upwork platformasi ko'rinishi</h2>
+          <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin:16px 0">
+            <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius:8px;background:#fff">
+              <!-- Upwork interface mockup -->
+              <rect width="400" height="40" fill="#14a800" />
+              <text x="20" y="25" fill="white" font-size="14" font-weight="bold">Upwork</text>
+              <text x="300" y="25" fill="white" font-size="12">Find Work</text>
+              
+              <!-- Search bar -->
+              <rect x="20" y="60" width="360" height="30" fill="#f5f5f5" stroke="#ddd" rx="4"/>
+              <text x="30" y="78" fill="#666" font-size="12">Search for any service...</text>
+              
+              <!-- Job cards -->
+              <rect x="20" y="110" width="170" height="70" fill="#f9f9f9" stroke="#e6e6e6" rx="4"/>
+              <text x="30" y="125" fill="#333" font-size="11" font-weight="bold">Web Development</text>
+              <text x="30" y="140" fill="#666" font-size="10">$25-50/hr • Expert Level</text>
+              <text x="30" y="155" fill="#14a800" font-size="10">★★★★★ 4.9 (127 reviews)</text>
+              <text x="30" y="170" fill="#666" font-size="9">React, Node.js, MongoDB</text>
+              
+              <rect x="210" y="110" width="170" height="70" fill="#f9f9f9" stroke="#e6e6e6" rx="4"/>
+              <text x="220" y="125" fill="#333" font-size="11" font-weight="bold">Graphic Design</text>
+              <text x="220" y="140" fill="#666" font-size="10">$15-35/hr • Intermediate</text>
+              <text x="220" y="155" fill="#14a800" font-size="10">★★★★☆ 4.7 (89 reviews)</text>
+              <text x="220" y="170" fill="#666" font-size="9">Photoshop, Illustrator</text>
+            </svg>
+          </div>
+          <p style="color:var(--muted);font-size:14px;margin:0">Dunyodagi eng katta frilanserlik platformasi - 18 million+ frilanser</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Nima uchun frilanserlik?</h2>
+        <ul>
+          <li>Moslashuvchan ish vaqti</li>
+          <li>Xalqaro mijozlar bilan ishlash</li>
+          <li>Yuqori daromad imkoniyati</li>
+          <li>Ko'nikmalarni rivojlantirish</li>
+          <li>Mustaqil faoliyat</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Bizning afzalliklarimiz</h2>
+        <ul>
+          <li>Tajribali o'qituvchilar</li>
+          <li>Amaliy yo'naltirilgan dastur</li>
+          <li>Shaxsiy mentorlik</li>
+          <li>Ish joyiga yordam</li>
+          <li>Doimiy qo'llab-quvvatlash</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:16px">Loyiha haqida</h2>
+      <p style="text-align:center;color:var(--muted);max-width:800px;margin:0 auto 32px;line-height:1.6">
+        Camelot of Freelancers — bu O'zbekiston yoshlarini xalqaro frilanserlik bozoriga tayyorlaydigan ta'lim platformasi. 
+        Biz nafaqat texnik ko'nikmalarni, balki mijozlar bilan ishlash, loyiha boshqaruvi va professional muloqot qilish ko'nikmalarini ham o'rgatamiz.
+      </p>
+
+      <div class="features" style="grid-template-columns:repeat(2,1fr);max-width:800px;margin:24px auto 0">
+        <div class="feature">
+          <div class="feature-icon">📚</div>
+          <h3>Keng qamrovli ta'lim</h3>
+          <p>Web dasturlash, dizayn, marketing va boshqa sohalar bo'yicha chuqur bilimlar</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🌍</div>
+          <h3>Xalqaro bozor</h3>
+          <p>Upwork, Fiverr va boshqa platformalarda muvaffaqiyatli ishlash uchun tayyorgarlik</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🤝</div>
+          <h3>Mentorlik dasturi</h3>
+          <p>Tajribali frilanserlar tomonidan shaxsiy yo'l-yo'riq va qo'llab-quvvatlash</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💼</div>
+          <h3>Amaliy loyihalar</h3>
+          <p>Haqiqiy mijozlar bilan ishlash va portfolio yaratish imkoniyati</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2 style="font-size:28px;margin-bottom:16px">Biz bilan bog'laning</h2>
+      <p style="color:var(--muted);margin-bottom:0">Loyihaga qo'shilish yoki qo'shimcha ma'lumot olish uchun biz bilan bog'laning</p>
+      
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Ism va familiya</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email manzil</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Telefon raqam</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="form-group">
+          <label for="message">Xabar</label>
+          <textarea id="message" name="message" placeholder="Qanday sohada frilanserlik qilishni istaysiz? Qanday savollaringiz bor?"></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;margin-top:8px">Xabar yuborish</button>
+      </form>
+
+      <div id="success-message" style="display:none;background:rgba(76,175,80,0.2);color:#4caf50;padding:16px;border-radius:8px;margin-top:20px">
+        ✅ Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog'lanamiz.
+      </div>
+    </section>
+
+    <section id="scope" class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Loyihaning hajmi (Project Scope)</h2>
+      
+      <div class="grid-2" style="margin-bottom:32px">
+        <div class="card" style="background:rgba(76,175,80,0.1);border-left:4px solid #4caf50">
+          <h2 style="color:#4caf50">✅ Loyihaga kiradi (In scope)</h2>
+          <ul>
+            <li>O'quv markaz uchun bino ijarasi va kompyuter sinflari</li>
+            <li>"Camelot of Freelancers" ta'lim dasturini ishlab chiqish</li>
+            <li>IT kurslar (Web, Grafik dizayn, Data analyst, SMM, Copywriting)</li>
+            <li>Frilanserlik platformalarida ishlashni o'rgatish</li>
+            <li>Mentorlik va ish topishda amaliy yordam</li>
+            <li>Mobil ilova yaratish (portfolio va loyiha almashinuvi)</li>
+          </ul>
+        </div>
+        <div class="card" style="background:rgba(255,193,7,0.1);border-left:4px solid #ffc107">
+          <h2 style="color:#ffc107">⚠️ Loyihaga kirmaydi (Out of scope)</h2>
+          <ul>
+            <li>Universitet darajasida litsenziyalangan ta'lim</li>
+            <li>Xalqaro akkreditatsiya bilan sertifikatlash</li>
+            <li>Dastlabki bosqichda xorijiy filiallar ochish</li>
+            <li>Boshqa ta'lim muassasalari bilan raqobat</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="wbs" class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">WBS (Work Breakdown Structure)</h2>
+      
+      <div class="features" style="grid-template-columns:repeat(2,1fr);max-width:800px;margin:24px auto 0">
+        <div class="feature">
+          <div class="feature-icon" style="background:#2196f3">1️⃣</div>
+          <h3>Tayyorlov bosqichi</h3>
+          <p>Bozor tahlili, bino tanlash, texnik jihozlar, malakali trenerlar va mentorlar tanlab olish</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#4caf50">2️⃣</div>
+          <h3>Ta'lim bosqichi</h3>
+          <p>Kurs dasturlari ishlab chiqish, o'quvchilar tanlash, nazariya va amaliy mashg'ulotlar</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#ff9800">3️⃣</div>
+          <h3>Frilanserlik bosqichi</h3>
+          <p>Platformalarda ishlash, portfolio yaratish, real buyurtmalar bilan ishlash tajribasi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#9c27b0">4️⃣</div>
+          <h3>Rivojlanish bosqichi</h3>
+          <p>Mobil ilova, yangi filiallar, IT xizmatlarni eksport qilish mexanizmlari</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Loyiha hajmi bayonoti</h2>
+      
+      <div class="grid-2" style="margin-bottom:24px">
+        <div class="card">
+          <h2>📊 O'lchov mezonlari</h2>
+          <ul>
+            <li>1 yil ichida 1000+ o'quvchi ta'lim oladi</li>
+            <li>O'quvchilarning 80%+ frilanser bo'ladi</li>
+            <li>10+ xorijiy buyurtmachi bilan shartnoma</li>
+            <li>Muntazam monitoring va baholash</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>🎯 Loyiha doirasi</h2>
+          <ul>
+            <li>Onlayn va amaliy mashg'ulotlar</li>
+            <li>Xalqaro platformalar bo'yicha treninglar</li>
+            <li>Mentorlik va qo'llab-quvvatlash</li>
+            <li>Doimiy takomillashtirish</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="background:rgba(255,87,34,0.1);border-left:4px solid #ff5722">
+        <h2 style="color:#ff5722">⚡ Cheklovlar va farazlar</h2>
+        <ul>
+          <li>Ishtirokchilar uchun internet va kompyuter zarur</li>
+          <li>Xorijiy hamkorlikda vaqt cheklovlari mavjud</li>
+          <li>Belgilangan byudjet doirasida amalga oshirish</li>
+          <li>Texnik va moliyaviy resurslar cheklangan</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Loyiha strategiyasi</h2>
+      <div class="card" style="text-align:center">
+        <h2>Hybrid (Waterfall + Agile) yondashuvi</h2>
+        <div class="grid-2" style="margin-top:24px">
+          <div style="background:rgba(33,150,243,0.1);padding:20px;border-radius:12px">
+            <h3 style="color:#2196f3;margin:0 0 12px">🏗️ Waterfall</h3>
+            <p style="color:var(--muted);margin:0">Rejalashtirish va tahlil bosqichlarida tartib va nazoratni ta'minlaydi</p>
+          </div>
+          <div style="background:rgba(76,175,80,0.1);padding:20px;border-radius:12px">
+            <h3 style="color:#4caf50;margin:0 0 12px">⚡ Agile</h3>
+            <p style="color:var(--muted);margin:0">Ishlab chiqish va sinov jarayonlarida moslashuvchanlik va tezkorlik beradi</p>
+          </div>
+        </div>
+        <p style="color:var(--accent);margin-top:20px;font-weight:600">Natija: Loyiha ham barqaror, ham moslashuvchan tarzda amalga oshiriladi</p>
+      </div>
+    </section>
+
+    <section id="stakeholders" class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Asosiy manfaatdor tomonlar</h2>
+      
+      <div class="features" style="grid-template-columns:repeat(2,1fr);max-width:800px;margin:24px auto 0">
+        <div class="feature">
+          <div class="feature-icon" style="background:#2196f3">👨‍🎓</div>
+          <h3>Talabalar va yosh mutaxassislar</h3>
+          <p>Zamonaviy bilim va amaliy ko'nikmalarni egallab, mehnat bozorida o'z o'rnini topadilar</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#4caf50">👨‍🏫</div>
+          <h3>IT-trenerlar va mentorlar</h3>
+          <p>O'z tajribasini bo'lishish va yangi mutaxassislarni tayyorlash imkoniyatiga ega bo'ladi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#ff9800">🏢</div>
+          <h3>Hamkor IT kompaniyalar</h3>
+          <p>Malakali frilanserlar bilan ishlash va kadrlar bazasini kengaytirish imkoniyatini qo'lga kiritadi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#9c27b0">🏛️</div>
+          <h3>Davlat tashkilotlari</h3>
+          <p>Yoshlarning bandligini ta'minlash va IT sohasidagi inson kapitalini rivojlantirishga hissa qo'shadi</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Amalga oshirish rejasi</h2>
+      
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;background:rgba(255,255,255,0.03);border-radius:12px;overflow:hidden">
+          <thead>
+            <tr style="background:var(--accent);color:#071428">
+              <th style="padding:16px;text-align:left;font-weight:700">Bosqich</th>
+              <th style="padding:16px;text-align:left;font-weight:700">Muddat</th>
+              <th style="padding:16px;text-align:left;font-weight:700">Mas'ul</th>
+              <th style="padding:16px;text-align:left;font-weight:700">Natija</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Bino va texnika tayyorlash</td>
+              <td style="padding:16px;color:var(--accent)">1-oy</td>
+              <td style="padding:16px">Loyiha rahbari</td>
+              <td style="padding:16px">Markaz ochiladi</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Kurs dasturlari</td>
+              <td style="padding:16px;color:var(--accent)">2-oy</td>
+              <td style="padding:16px">IT mutaxassislar</td>
+              <td style="padding:16px">5 yo'nalish tayyor</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">O'quvchilarni jalb qilish</td>
+              <td style="padding:16px;color:var(--accent)">3-oy</td>
+              <td style="padding:16px">Marketing</td>
+              <td style="padding:16px">100+ o'quvchi</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Darslar boshlanishi</td>
+              <td style="padding:16px;color:var(--accent)">4-oy</td>
+              <td style="padding:16px">Trenerlar</td>
+              <td style="padding:16px">Kurslar start</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Frilanserlik amaliyoti</td>
+              <td style="padding:16px;color:var(--accent)">5-6-oy</td>
+              <td style="padding:16px">Mentorlar</td>
+              <td style="padding:16px">Ish topish</td>
+            </tr>
+            <tr>
+              <td style="padding:16px">Mobil ilova</td>
+              <td style="padding:16px;color:var(--accent)">7-oy</td>
+              <td style="padding:16px">IT jamoa</td>
+              <td style="padding:16px">Beta versiya</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="byudjet" class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Byudjet (taxminiy hisob)</h2>
+      
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;background:rgba(255,255,255,0.03);border-radius:12px;overflow:hidden">
+          <thead>
+            <tr style="background:var(--accent);color:#071428">
+              <th style="padding:16px;text-align:left;font-weight:700">Xarajat turi</th>
+              <th style="padding:16px;text-align:right;font-weight:700">Miqdor (so'mda)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Bino ijarasi va jihozlash</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">70,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Kompyuterlar (50 dona)</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">250,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Internet va texnik uskunalar</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">50,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Trener va mentorlar ish haqi</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">100,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Marketing va reklama</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">80,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Mobil ilova ishlab chiqish</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">60,000,000</td>
+            </tr>
+            <tr style="background:rgba(255,209,102,0.2)">
+              <td style="padding:16px;font-weight:700">Jami:</td>
+              <td style="padding:16px;text-align:right;font-weight:700;color:var(--accent);font-size:18px">620,000,000 so'm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="impact" class="about-section">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Foyda va ijtimoiy ta'sir</h2>
+      
+      <div class="features" style="grid-template-columns:repeat(2,1fr);max-width:800px;margin:24px auto 0">
+        <div class="feature">
+          <div class="feature-icon" style="background:#4caf50">👥</div>
+          <h3>Bandlik ta'minlash</h3>
+          <p>Loyiha davomida har yili 1000+ yoshlar ish bilan ta'minlanadi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#2196f3">🌍</div>
+          <h3>Eksport o'sishi</h3>
+          <p>IT xizmatlar eksporti ortadi, O'zbekiston frilanserlari xalqaro miqyosda taniladi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#ff9800">👩‍💻</div>
+          <h3>Masofaviy ish</h3>
+          <p>Ayollar va talabalar uchun masofaviy ish imkoniyati yaratiladi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#9c27b0">📈</div>
+          <h3>Iqtisodiy o'sish</h3>
+          <p>Mahalliy IT sektorining rivojlanishi va raqobatbardoshligini oshirish</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Windows -->
+  <div id="scopeModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('scope')">&times;</button>
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Loyihaning hajmi (Project Scope)</h2>
+      
+      <div class="grid-2" style="margin-bottom:32px">
+        <div class="card" style="background:rgba(76,175,80,0.1);border-left:4px solid #4caf50">
+          <h2 style="color:#4caf50">✅ Loyihaga kiradi (In scope)</h2>
+          <ul>
+            <li>O'quv markaz uchun bino ijarasi va kompyuter sinflari</li>
+            <li>"Freelance Academy" ta'lim dasturini ishlab chiqish</li>
+            <li>IT kurslar (Web, Grafik dizayn, Data analyst, SMM, Copywriting)</li>
+            <li>Frilanserlik platformalarida ishlashni o'rgatish</li>
+            <li>Mentorlik va ish topishda amaliy yordam</li>
+            <li>Mobil ilova yaratish (portfolio va loyiha almashinuvi)</li>
+          </ul>
+        </div>
+        <div class="card" style="background:rgba(255,193,7,0.1);border-left:4px solid #ffc107">
+          <h2 style="color:#ffc107">⚠️ Loyihaga kirmaydi (Out of scope)</h2>
+          <ul>
+            <li>Universitet darajasida litsenziyalangan ta'lim</li>
+            <li>Xalqaro akkreditatsiya bilan sertifikatlash</li>
+            <li>Dastlabki bosqichda xorijiy filiallar ochish</li>
+            <li>Boshqa ta'lim muassasalari bilan raqobat</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="wbsModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('wbs')">&times;</button>
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">WBS (Work Breakdown Structure)</h2>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon" style="background:#2196f3">1️⃣</div>
+          <h3>Tayyorlov bosqichi</h3>
+          <p>Bozor tahlili, bino tanlash, texnik jihozlar, malakali trenerlar va mentorlar tanlab olish</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#4caf50">2️⃣</div>
+          <h3>Ta'lim bosqichi</h3>
+          <p>Kurs dasturlari ishlab chiqish, o'quvchilar tanlash, nazariya va amaliy mashg'ulotlar</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#ff9800">3️⃣</div>
+          <h3>Frilanserlik bosqichi</h3>
+          <p>Platformalarda ishlash, portfolio yaratish, real buyurtmalar bilan ishlash tajribasi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#9c27b0">4️⃣</div>
+          <h3>Rivojlanish bosqichi</h3>
+          <p>Mobil ilova, yangi filiallar, IT xizmatlarni eksport qilish mexanizmlari</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="stakeholdersModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('stakeholders')">&times;</button>
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Asosiy manfaatdor tomonlar</h2>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon" style="background:#2196f3">👨‍🎓</div>
+          <h3>Talabalar va yosh mutaxassislar</h3>
+          <p>Zamonaviy bilim va amaliy ko'nikmalarni egallab, mehnat bozorida o'z o'rnini topadilar</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#4caf50">👨‍🏫</div>
+          <h3>IT-trenerlar va mentorlar</h3>
+          <p>O'z tajribasini bo'lishish va yangi mutaxassislarni tayyorlash imkoniyatiga ega bo'ladi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#ff9800">🏢</div>
+          <h3>Hamkor IT kompaniyalar</h3>
+          <p>Malakali frilanserlar bilan ishlash va kadrlar bazasini kengaytirish imkoniyatini qo'lga kiritadi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#9c27b0">🏛️</div>
+          <h3>Davlat tashkilotlari</h3>
+          <p>Yoshlarning bandligini ta'minlash va IT sohasidagi inson kapitalini rivojlantirishga hissa qo'shadi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="timelineModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('timeline')">&times;</button>
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Amalga oshirish rejasi</h2>
+      
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;background:rgba(255,255,255,0.03);border-radius:12px;overflow:hidden">
+          <thead>
+            <tr style="background:var(--accent);color:#071428">
+              <th style="padding:16px;text-align:left;font-weight:700">Bosqich</th>
+              <th style="padding:16px;text-align:left;font-weight:700">Muddat</th>
+              <th style="padding:16px;text-align:left;font-weight:700">Mas'ul</th>
+              <th style="padding:16px;text-align:left;font-weight:700">Natija</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Bino va texnika tayyorlash</td>
+              <td style="padding:16px;color:var(--accent)">1-oy</td>
+              <td style="padding:16px">Loyiha rahbari</td>
+              <td style="padding:16px">Markaz ochiladi</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Kurs dasturlari</td>
+              <td style="padding:16px;color:var(--accent)">2-oy</td>
+              <td style="padding:16px">IT mutaxassislar</td>
+              <td style="padding:16px">5 yo'nalish tayyor</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">O'quvchilarni jalb qilish</td>
+              <td style="padding:16px;color:var(--accent)">3-oy</td>
+              <td style="padding:16px">Marketing</td>
+              <td style="padding:16px">100+ o'quvchi</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Darslar boshlanishi</td>
+              <td style="padding:16px;color:var(--accent)">4-oy</td>
+              <td style="padding:16px">Trenerlar</td>
+              <td style="padding:16px">Kurslar start</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Frilanserlik amaliyoti</td>
+              <td style="padding:16px;color:var(--accent)">5-6-oy</td>
+              <td style="padding:16px">Mentorlar</td>
+              <td style="padding:16px">Ish topish</td>
+            </tr>
+            <tr>
+              <td style="padding:16px">Mobil ilova</td>
+              <td style="padding:16px;color:var(--accent)">7-oy</td>
+              <td style="padding:16px">IT jamoa</td>
+              <td style="padding:16px">Beta versiya</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="budgetModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('budget')">&times;</button>
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Byudjet (taxminiy hisob)</h2>
+      
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;background:rgba(255,255,255,0.03);border-radius:12px;overflow:hidden">
+          <thead>
+            <tr style="background:var(--accent);color:#071428">
+              <th style="padding:16px;text-align:left;font-weight:700">Xarajat turi</th>
+              <th style="padding:16px;text-align:right;font-weight:700">Miqdor (so'mda)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Bino ijarasi va jihozlash</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">70,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Kompyuterlar (50 dona)</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">250,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Internet va texnik uskunalar</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">30,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Trener va mentorlar ish haqi</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">100,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Marketing va reklama</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">40,000,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+              <td style="padding:16px">Mobil ilova ishlab chiqish</td>
+              <td style="padding:16px;text-align:right;color:var(--accent)">60,000,000</td>
+            </tr>
+            <tr style="background:rgba(255,209,102,0.2)">
+              <td style="padding:16px;font-weight:700">Jami:</td>
+              <td style="padding:16px;text-align:right;font-weight:700;color:var(--accent);font-size:18px">550,000,000 so'm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="impactModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('impact')">&times;</button>
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px">Foyda va ijtimoiy ta'sir</h2>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon" style="background:#4caf50">👥</div>
+          <h3>Bandlik ta'minlash</h3>
+          <p>Loyiha davomida har yili 1000+ yoshlar ish bilan ta'minlanadi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#2196f3">🌍</div>
+          <h3>Eksport o'sishi</h3>
+          <p>IT xizmatlar eksporti ortadi, O'zbekiston frilanserlari xalqaro miqyosda taniladi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#ff9800">👩‍💻</div>
+          <h3>Masofaviy ish</h3>
+          <p>Ayollar va talabalar uchun masofaviy ish imkoniyati yaratiladi</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" style="background:#9c27b0">📈</div>
+          <h3>Iqtisodiy o'sish</h3>
+          <p>Mahalliy IT sektorining rivojlanishi va raqobatbardoshligini oshirish</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Camelot of Freelancers by Shakhzoda Jumaboeva</p>
+    <p style="margin-top:8px;font-size:12px">Toshkent, O'zbekiston</p>
+  </footer>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(event.target);
+      const name = formData.get('name');
+      const email = formData.get('email');
+      const phone = formData.get('phone');
+      const message = formData.get('message');
+      
+      // Simple validation
+      if (!name || !email) {
+        // Create inline error message instead of alert
+        let errorDiv = document.getElementById('error-message');
+        if (!errorDiv) {
+          errorDiv = document.createElement('div');
+          errorDiv.id = 'error-message';
+          errorDiv.style.cssText = 'background:rgba(244,67,54,0.2);color:#f44336;padding:16px;border-radius:8px;margin-top:20px;text-align:center';
+          event.target.appendChild(errorDiv);
+        }
+        errorDiv.textContent = 'Iltimos, majburiy maydonlarni to\'ldiring!';
+        errorDiv.style.display = 'block';
+        
+        setTimeout(() => {
+          errorDiv.style.display = 'none';
+        }, 3000);
+        return;
+      }
+      
+      // Hide any existing error message
+      const errorDiv = document.getElementById('error-message');
+      if (errorDiv) {
+        errorDiv.style.display = 'none';
+      }
+      
+      // Simulate form submission
+      const submitButton = event.target.querySelector('button[type="submit"]');
+      const originalText = submitButton.textContent;
+      
+      submitButton.textContent = 'Yuborilmoqda...';
+      submitButton.disabled = true;
+      
+      setTimeout(() => {
+        // Reset form
+        event.target.reset();
+        
+        // Show success message
+        document.getElementById('success-message').style.display = 'block';
+        
+        // Reset button
+        submitButton.textContent = originalText;
+        submitButton.disabled = false;
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          document.getElementById('success-message').style.display = 'none';
+        }, 5000);
+        
+        // Scroll to success message
+        document.getElementById('success-message').scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'center' 
+        });
+      }, 1500);
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Add some interactive animations
+    const stats = document.querySelectorAll('.stat h3');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+          const finalValue = target.textContent;
+          
+          if (finalValue.includes('+')) {
+            animateNumber(target, parseInt(finalValue), '+');
+          } else if (finalValue.includes('%')) {
+            animateNumber(target, parseInt(finalValue), '%');
+          } else if (finalValue.includes('M')) {
+            animateNumber(target, parseInt(finalValue), 'M');
+          }
+        }
+      });
+    });
+
+    stats.forEach(stat => observer.observe(stat));
+
+    function animateNumber(element, target, suffix) {
+      let current = 0;
+      const increment = target / 50;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        element.textContent = Math.floor(current) + suffix;
+      }, 30);
+    }
+
+    // Modal functions
+    function openModal(type) {
+      const modal = document.getElementById(type + 'Modal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(type) {
+      const modal = document.getElementById(type + 'Modal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Close modal when clicking outside
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal')) {
+        e.target.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const activeModal = document.querySelector('.modal.active');
+        if (activeModal) {
+          activeModal.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      }
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992eca708368dcc9',t:'MTc2MTE5Njg4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

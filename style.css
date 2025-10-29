@@ -1,0 +1,33 @@
+.logo-img{width:64px;height:64px;border-radius:12px;object-fit:contain;display:block}
+.brand{display:flex;align-items:center;gap:12px;}
+/* Kvadrat joy, rasmini kesmaydi, layoutni buzmaydi */
+.brand-logo{
+  width:44px; height:44px;            /* avvalgi ikon o‘lchami qancha bo‘lsa shuni yozing */
+  object-fit:contain;                  /* siqmasin */
+  aspect-ratio:1/1;                    /* kvadrat */
+  display:block;
+  flex:0 0 auto;                       /* kengaymasin */
+}
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.logo-text h1 {
+  font-weight: 700;
+  color: #fff;
+}
+
+.logo-text p {
+  color: #b8c1d1;
+}
+.yellow-square {
+  visibility: hidden;
+}
